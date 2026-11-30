@@ -1,6 +1,6 @@
 {
   "name": "zen-quick-access",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Bounded GPU/CU/CPU/fan controls for AxeForge ZEN units in Game Mode",
   "scripts": {
     "build": "rollup -c"
