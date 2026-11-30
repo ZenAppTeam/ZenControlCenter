@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1d26"/>
+      <stop offset="100%" stop-color="#0b0c10"/>
+    </linearGradient>
+    <!-- Same accent pair used throughout the app's own UI (accent / accent2) -->
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a3d"/>
+      <stop offset="100%" stop-color="#5ac8fa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- rounded-square base, matches the app's own card/button corner radius language -->
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="url(#bg)" stroke="#262a35" stroke-width="2"/>
+
+  <!-- single bordered square (simplified from a chip-with-pins motif, which -->
+  <!-- turned to noise at taskbar sizes — this reads clearly down to ~20px)  -->
+  <rect x="52" y="52" width="152" height="152" rx="20" fill="none" stroke="url(#accent)" stroke-width="14"/>
+
+  <!-- z mark, bold enough to survive small sizes -->
+  <path d="M 90 95 L 166 95 L 90 161 L 166 161" fill="none" stroke="#e7e9ee" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+venv/
+build/
+dist/
+node_modules/
+decky-plugin/dist/
+BUILD_INFO.json
+*.zip
+*.sha256

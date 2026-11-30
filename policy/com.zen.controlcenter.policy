@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!--
+  Auto-installed by backend/privileged.py the first time any privileged
+  action is requested (combined into the same pkexec prompt as the
+  zen-helper install itself, so it costs no extra password entry). Gives
+  pkexec calls to zen-helper a branded, specific-purpose auth dialog AND
+  (the actual point of installing it) auth_admin_keep caching for the
+  active session, instead of a fresh password prompt on every click.
+  You should not need to install this by hand.
+-->
+<policyconfig>
+  <vendor>zen Control Center</vendor>
+  <action id="com.zen.controlcenter.helper">
+    <description>Apply a zen Control Center hardware setting</description>
+    <message>Authentication is required to change a CU/CPU/GPU/fan setting on this zen unit</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/bin/zen-helper</annotate>
+  </action>
+</policyconfig>

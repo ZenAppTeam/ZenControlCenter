@@ -1,0 +1,263 @@
+/* ====================================================================
+   Skins — full layout rebuilds, not just colours.
+   Default skin = no rules here. Everything is scoped to :root[data-skin].
+   No third-party logos, names or artwork: all art is drawn from scratch.
+   ==================================================================== */
+#skin-chrome, #skin-overlay { display: none; }
+
+/* =============================================================== STEAMPUNK (futuristic)
+   Logic: a dark teal workshop. The app lives on a glowing teal screen in a
+   slim gunmetal-and-brass frame, with a pipe rail and dome above, amber
+   lamps on a shelf below, and a control column on the left. Deliberately
+   sparse around the screen. */
+:root[data-skin="steampunk"] {
+  --bg: #04141a; --panel: rgba(3,16,20,.55); --panel-alt: rgba(120,220,225,.07); --border: rgba(205,160,90,.45);
+  --text: #d6f0ee; --muted: #86a9aa;
+  --accent: #f0a63a; --accent-2: #d98a2c; --accent-rgb: 240,166,58; --on-accent: #2a1808;
+  --good: #6fe0a6; --warn: #f0be4a; --bad: #ff6a50;
+  --sans: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --g1:#f0b24a; --g2:#3ec8d8; --g3:#7fe8c8; --g4:#ff7a50; --g5:#f6d070; --g6:#c8955a; --g7:#58e0e8;
+}
+:root[data-skin="steampunk"] body { background: #04141a url(/static/skins/steampunk-bg.svg) center / cover no-repeat; }
+:root[data-skin="steampunk"] #app-backdrop { display: none; }
+:root[data-skin="steampunk"] #skin-chrome { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+:root[data-skin="steampunk"] #skin-overlay {
+  display: block; position: fixed; left: 252px; top: 42px; right: 44px; bottom: 96px; z-index: 40; pointer-events: none; border-radius: 24px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 20% 6%, rgba(160,255,255,.10), transparent 36%),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,.42) 100%);
+}
+:root[data-skin="steampunk"] #shell { position: relative; z-index: 1; box-sizing: border-box; padding: 42px 44px 96px 0; }
+:root[data-skin="steampunk"] #sidebar { width: 236px; background: transparent; border: none; padding: 10px 14px 0 20px; }
+:root[data-skin="steampunk"] .brand {
+  border: 1px solid #9a7a42; border-radius: 8px; padding: 7px 10px; margin-bottom: 0; gap: 8px;
+  background: linear-gradient(180deg, #2e3a3d, #141b1e); box-shadow: inset 0 1px 0 rgba(255,225,170,.25), 0 3px 10px rgba(0,0,0,.55);
+}
+:root[data-skin="steampunk"] .brand-mark { width: 26px; height: 26px; }
+:root[data-skin="steampunk"] .brand-text { color: #f0c878; letter-spacing: .1em; font-variant: small-caps; text-shadow: 0 0 8px rgba(240,170,60,.45); }
+:root[data-skin="steampunk"] nav#tabs { margin-top: 148px; padding: 0; flex: 0 0 auto; }
+:root[data-skin="steampunk"] .tab-btn {
+  display: flex; align-items: center; gap: 10px; border: 1px solid #8a6a3a; border-left-width: 1px; border-radius: 7px; margin: 5px 0; padding: 9px 12px;
+  background: linear-gradient(180deg, #2c3639, #151c1f); color: #e8d3a8;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,235,190,.18), 0 3px 8px rgba(0,0,0,.55);
+}
+:root[data-skin="steampunk"] .tab-btn:hover { background: linear-gradient(180deg, #364246, #1b2326); color: #ffe6b0; }
+:root[data-skin="steampunk"] .tab-btn.active {
+  color: #ffd78a; border-color: #f0a63a; background: linear-gradient(180deg, #232c2e, #111719);
+  box-shadow: 0 0 14px rgba(240,166,58,.45), inset 0 0 14px rgba(240,166,58,.18);
+}
+:root[data-skin="steampunk"] .tab-btn .dot { width: 9px; height: 9px; background: #25302f; border: 1px solid #000; box-shadow: none; }
+:root[data-skin="steampunk"] .tab-btn.active .dot { background: radial-gradient(circle at 35% 30%, #fff3c0, #ffb02e 55%, #a85a00); box-shadow: 0 0 10px #ffb02e, 0 0 20px rgba(255,176,46,.8); }
+:root[data-skin="steampunk"] #sidebar-footer { border-top: none; padding: 0; margin-top: auto; margin-bottom: 34px; gap: 5px; }
+:root[data-skin="steampunk"] .pill {
+  background: linear-gradient(180deg, #050d10, #0b171b); color: #7fe8e0; border: 1px solid #3a5a5e; border-radius: 4px;
+  font-family: var(--mono); letter-spacing: .08em; padding: 4px 8px; text-shadow: 0 0 7px rgba(80,230,225,.7);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.8);
+}
+:root[data-skin="steampunk"] .pill.good { color: #8affb0; }
+:root[data-skin="steampunk"] .pill.bad { color: #ff8a6a; }
+/* the screen */
+:root[data-skin="steampunk"] main {
+  margin-left: 16px; padding: 28px 32px; border-radius: 24px; position: relative;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(60,190,200,.26), transparent 62%),
+    linear-gradient(180deg, #0a2b33, #061a20 60%, #04121a);
+  box-shadow:
+    inset 0 0 0 2px #0a1013, inset 0 0 70px rgba(0,0,0,.7), inset 0 0 26px rgba(60,200,210,.22),
+    0 0 0 3px #0c1214, 0 0 0 9px #3a4549, 0 0 0 11px #b88a48, 0 0 0 14px #10171a,
+    0 0 46px 6px rgba(50,190,200,.22), 0 16px 34px rgba(0,0,0,.65);
+}
+:root[data-skin="steampunk"] main::-webkit-scrollbar { width: 11px; }
+:root[data-skin="steampunk"] main::-webkit-scrollbar-track { background: rgba(0,0,0,.35); border-radius: 8px; margin: 22px 0; }
+:root[data-skin="steampunk"] main::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #b98336, #7a5a22); border-radius: 8px; border: 2px solid #0a1013; }
+:root[data-skin="steampunk"] .card, :root[data-skin="steampunk"] .stat-card {
+  border: 1px solid rgba(205,160,90,.42); border-radius: 10px; background: rgba(3,16,20,.55);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.5), 0 3px 12px rgba(0,0,0,.4), inset 0 0 22px rgba(60,200,210,.05);
+}
+:root[data-skin="steampunk"] .card h3 { color: #f0bd68; font-variant: small-caps; letter-spacing: .16em; text-shadow: 0 0 8px rgba(240,166,58,.45); }
+:root[data-skin="steampunk"] .gauge-card {
+  border: 3px solid #8a6a3a; border-radius: 50%; box-shadow: inset 0 0 22px rgba(0,0,0,.7), 0 0 0 3px #10181b, 0 5px 14px rgba(0,0,0,.55), 0 0 16px rgba(60,200,210,.12);
+  background: radial-gradient(circle at 50% 10%, #1c3a40 0%, #0d2328 62%, #061014 100%);
+}
+:root[data-skin="steampunk"] button:not(.tab-btn):not(.skin-choice):not(.secondary) {
+  border-radius: 6px; background: linear-gradient(180deg, #e6b255, #b9792a); border: 1px solid #f0c978; color: #2a1808;
+  box-shadow: 0 2px 0 #4a2f12, 0 3px 8px rgba(0,0,0,.5);
+}
+:root[data-skin="steampunk"] button.secondary { background: linear-gradient(180deg, #2c3639, #171e21); border: 1px solid #8a6a3a; color: #ecd8a8; }
+:root[data-skin="steampunk"] select, :root[data-skin="steampunk"] input[type="number"], :root[data-skin="steampunk"] input[type="text"] { background: rgba(0,0,0,.45); border-color: #8a6a3a; color: var(--text); }
+/* --- chrome parts */
+.sp-rail { position: absolute; left: 252px; right: 44px; top: 12px; height: 13px; border-radius: 7px;
+  background: linear-gradient(180deg, #d9ae6a, #8a5a26 48%, #2a1a0c); box-shadow: 0 3px 8px rgba(0,0,0,.6); }
+.sp-rail::before, .sp-rail::after { content: ""; position: absolute; top: -4px; width: 12px; height: 21px; background: linear-gradient(90deg, #4a3418, #d9ac64, #4a3418); border-radius: 2px; }
+.sp-rail::before { left: 14%; } .sp-rail::after { right: 14%; }
+.sp-dome { position: absolute; left: calc(50% - 38px); top: -2px; width: 76px; height: 30px; border-radius: 38px 38px 4px 4px;
+  background: radial-gradient(ellipse at 40% 25%, #f0d8a8, #a8782e 45%, #3a2410); box-shadow: 0 4px 10px rgba(0,0,0,.6), 0 0 0 3px #1a1208; }
+.sp-dome::after { content: ""; position: absolute; left: 50%; top: -9px; width: 6px; height: 12px; margin-left: -3px; background: linear-gradient(90deg,#6a4a22,#e8c080,#6a4a22); border-radius: 3px 3px 0 0; }
+.sp-valve { position: absolute; top: 2px; width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle, #1a1208 0 22%, transparent 24%), repeating-conic-gradient(#c89a52 0 14deg, #5a3c18 14deg 45deg); box-shadow: 0 0 0 2px #2a1c0c, 0 3px 7px rgba(0,0,0,.6); }
+.sp-valve.l { left: 34px; } .sp-valve.r { right: 34px; }
+.sp-lamp { position: absolute; left: 76px; top: 112px; width: 104px; height: 104px; }
+.sp-lamp .ring { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #aab6b8, #4c5a5e 55%, #1c2528); box-shadow: 0 4px 10px rgba(0,0,0,.6); }
+.sp-lamp .ring2 { position: absolute; inset: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6a5230, #1a1208); box-shadow: inset 0 0 8px #000; }
+.sp-lamp .coil { position: absolute; inset: 17px; border-radius: 50%; background: repeating-radial-gradient(circle, #b98a4a 0 3px, #3a2810 3px 6px); }
+.sp-lamp .bulb { position: absolute; inset: 30px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffbe0, #ffc04a 45%, #c8701a 100%); box-shadow: 0 0 24px 9px rgba(255,170,50,.65), 0 0 56px 18px rgba(255,140,30,.3); animation: sp-pulse 3.2s ease-in-out infinite; }
+@keyframes sp-pulse { 0%,100% { filter: brightness(.9); } 50% { filter: brightness(1.2); } }
+.sp-shelf { position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+  background: linear-gradient(180deg, #5a3a1c 0, #2a1a0c 14%, #0e0a06 100%); border-top: 2px solid #d9a04a; box-shadow: 0 -8px 30px rgba(240,150,50,.22); }
+.sp-edison { position: absolute; bottom: 62px; width: 30px; height: 86px; }
+.sp-edison.l { left: 16px; } .sp-edison.r { right: 8px; }
+.sp-edison .base { position: absolute; left: 4px; right: 4px; bottom: 0; height: 18px; border-radius: 3px; background: linear-gradient(90deg,#1c2528,#6a7a7e,#1c2528); }
+.sp-edison .neck { position: absolute; left: 11px; width: 8px; bottom: 18px; height: 14px; background: linear-gradient(90deg,#6a4a22,#e0b070,#6a4a22); }
+.sp-edison .glass { position: absolute; left: 3px; right: 3px; bottom: 32px; height: 46px; border-radius: 15px 15px 12px 12px;
+  background: radial-gradient(ellipse at 50% 55%, #fff2c0, #ffb236 55%, #b8620e 100%); box-shadow: 0 0 22px 8px rgba(255,170,50,.6), 0 0 50px 16px rgba(255,140,30,.28); animation: sp-pulse 4.1s ease-in-out infinite; }
+.sp-edison .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(90deg, transparent 0 4px, rgba(60,30,0,.4) 4px 5px); }
+.sp-mid { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 20px; }
+.sp-dial { width: 52px; height: 52px; border-radius: 50%; position: relative; background: radial-gradient(circle, #e8f0e8 0 60%, #a8c0bc 100%); box-shadow: 0 0 0 3px #8a6a3a, 0 0 0 5px #10181b, 0 4px 9px rgba(0,0,0,.6); }
+.sp-dial::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: repeating-conic-gradient(from -120deg, #1a2a2c 0 1.4deg, transparent 1.4deg 12deg); -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%); mask: radial-gradient(circle, transparent 62%, #000 64%); }
+.sp-dial .needle { position: absolute; left: 50%; bottom: 50%; width: 3px; height: 20px; margin-left: -1.5px; background: #c0281a; transform-origin: 50% 100%; transform: rotate(-120deg); transition: transform .8s cubic-bezier(.3,1.4,.5,1); border-radius: 2px; }
+.sp-dial .hub { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ddd, #555); }
+.sp-dial small { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 700 6.5px var(--sans); letter-spacing: .1em; color: #1a2a2c; }
+.sp-jewel { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #d8e0dc, #78888a 60%, #2a3436); box-shadow: 0 0 0 3px #10181b, 0 0 0 4.5px #b88a48, 0 4px 9px rgba(0,0,0,.65); }
+.sp-jewel i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--sans); font-style: normal; color: rgba(255,255,255,.92); text-shadow: 0 1px 2px rgba(0,0,0,.8); box-shadow: inset 0 3px 5px rgba(255,255,255,.35), inset 0 -3px 5px rgba(0,0,0,.45); }
+.sp-jewel.g i { background: radial-gradient(circle at 35% 30%, #7ae8c8, #1a8a6a 65%, #0a3a30); box-shadow: 0 0 10px rgba(80,230,200,.55), inset 0 3px 5px rgba(255,255,255,.35), inset 0 -3px 5px rgba(0,0,0,.45); }
+.sp-jewel.r i { background: radial-gradient(circle at 35% 30%, #ffb070, #c8501a 65%, #5a1a08); box-shadow: 0 0 10px rgba(255,140,60,.55), inset 0 3px 5px rgba(255,255,255,.35), inset 0 -3px 5px rgba(0,0,0,.45); }
+.sp-jewel.b i { background: radial-gradient(circle at 35% 30%, #7ad0ff, #1a6aa8 65%, #0a2a58); box-shadow: 0 0 10px rgba(80,180,255,.55), inset 0 3px 5px rgba(255,255,255,.35), inset 0 -3px 5px rgba(0,0,0,.45); }
+
+/* =============================================================== TEAM RED
+   Logic: a game-console dashboard. Navigation moves to a top bar with a red
+   badge block; everything else is flat dark tiles with black header strips,
+   big numbers, red as the only accent, over a dim blurred-scene backdrop. */
+:root[data-skin="teamred"] {
+  --bg: #121110; --panel: #2a2a2a; --panel-alt: #353535; --border: #3d3d3d;
+  --text: #f4f4f4; --muted: #9a9a9a;
+  --accent: #e60023; --accent-2: #ff4d5e; --accent-rgb: 230,0,35; --on-accent: #ffffff;
+  --good: #3ecf5a; --warn: #ffb800; --bad: #ff4d4d;
+  --sans: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --g1:#e60023; --g2:#ffb800; --g3:#3ecf5a; --g4:#ff4d5e; --g5:#ffb800; --g6:#9b4dff; --g7:#37b4ff;
+}
+:root[data-skin="teamred"] body {
+  background: linear-gradient(rgba(10,10,10,.50), rgba(10,10,10,.62)), #151413 url(/static/skins/teamred-bg.jpg) center / cover no-repeat fixed;
+}
+:root[data-skin="teamred"] #app-backdrop { left: 0; top: 54px; }
+:root[data-skin="teamred"] #shell { flex-direction: column; }
+:root[data-skin="teamred"] #sidebar {
+  width: 100%; height: 54px; flex-direction: row; align-items: stretch; padding: 0; border: none; border-bottom: 1px solid #000;
+  background: #262626; flex-shrink: 0;
+}
+:root[data-skin="teamred"] .brand { padding: 0; margin: 0; border: none; gap: 0; }
+:root[data-skin="teamred"] .brand-mark { width: 54px; height: 54px; padding: 9px; background: var(--accent); border-radius: 0; box-shadow: none; }
+:root[data-skin="teamred"] .brand-text { display: none; }
+:root[data-skin="teamred"] nav#tabs { flex-direction: row; padding: 0 20px; gap: 6px; flex: 0 1 auto; align-items: stretch; }
+:root[data-skin="teamred"] .tab-btn {
+  border: none; border-bottom: 3px solid transparent; border-radius: 0; padding: 0 16px; font-size: 18px; letter-spacing: .01em;
+  color: #8f8f8f; background: none; align-items: center;
+}
+:root[data-skin="teamred"] .tab-btn:hover { background: rgba(255,255,255,.05); color: #fff; }
+:root[data-skin="teamred"] .tab-btn.active { color: #fff; background: none; border-bottom-color: var(--accent); }
+:root[data-skin="teamred"] .tab-btn .dot { display: none; }
+:root[data-skin="teamred"] #sidebar-footer { margin-left: auto; flex-direction: row; align-items: center; border: none; padding: 0 16px; gap: 8px; }
+:root[data-skin="teamred"] .pill { border-radius: 0; background: #1b1b1b; border: 1px solid #3a3a3a; font-size: 11px; padding: 4px 9px; }
+:root[data-skin="teamred"] main { padding: 26px 30px 30px; }
+:root[data-skin="teamred"] .tab-panel { max-width: none; }
+:root[data-skin="teamred"] main::-webkit-scrollbar { width: 10px; }
+:root[data-skin="teamred"] main::-webkit-scrollbar-thumb { background: var(--accent); }
+:root[data-skin="teamred"] main::-webkit-scrollbar-track { background: #1b1b1b; }
+:root[data-skin="teamred"] .card, :root[data-skin="teamred"] .stat-card { background: #2a2a2a; border: none; border-radius: 0; box-shadow: none; }
+:root[data-skin="teamred"] .stat-card { border-left: none; }
+:root[data-skin="teamred"] .stat-card .label { color: #cfcfcf; font-weight: 600; letter-spacing: .04em; }
+:root[data-skin="teamred"] .stat-card .value { font-size: 30px; font-family: var(--sans); font-weight: 600; }
+:root[data-skin="teamred"] .card > h3, :root[data-skin="teamred"] .card > .card-row:first-child:has(> h3) {
+  margin: -20px -20px 18px !important; padding: 8px 12px; background: #000; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .09em;
+  display: flex; align-items: center; justify-content: space-between;
+}
+:root[data-skin="teamred"] .card > h3::after { content: "\2197"; color: #8a8a8a; font-size: 13px; }
+:root[data-skin="teamred"] .card > .card-row:first-child:has(> h3) > h3 { margin: 0 !important; padding: 0; background: none; color: #fff; font-size: 11px; letter-spacing: .09em; }
+:root[data-skin="teamred"] .gauge-card { border-radius: 0; border: none; background: #2a2a2a; box-shadow: none; }
+:root[data-skin="teamred"] .gauge-card:hover { transform: none; box-shadow: inset 0 0 0 2px var(--accent); }
+:root[data-skin="teamred"] .spark-block canvas { background: #1f1f1f; border-color: #333; border-radius: 0; }
+:root[data-skin="teamred"] button { border-radius: 0; font-weight: 600; padding: 9px 18px; }
+:root[data-skin="teamred"] button.secondary { background: #3a3a3a; border: 1px solid transparent; color: #eee; }
+:root[data-skin="teamred"] button.secondary:hover { border-color: var(--accent); }
+:root[data-skin="teamred"] select, :root[data-skin="teamred"] input[type="number"], :root[data-skin="teamred"] input[type="text"] { background: #1c1c1c; border: 1px solid #444; border-radius: 0; }
+:root[data-skin="teamred"] select:focus, :root[data-skin="teamred"] input:focus { border-color: var(--accent); box-shadow: none; }
+:root[data-skin="teamred"] .skin-choice { border-radius: 0; background: #1f1f1f; }
+:root[data-skin="teamred"] button.preset-active { outline: 2px solid var(--accent); background: #2a1215; }
+
+/* =============================================================== NEON COAST
+   Logic: a postcard scene. Full-bleed sunset city behind frosted-glass
+   panels; a floating glass sidebar; bold italic gradient lettering and
+   pill buttons in the sunset gradient. */
+:root[data-skin="neon"] {
+  --bg: #1a0b38; --panel: rgba(34,12,66,.5); --panel-alt: rgba(255,255,255,.10); --border: rgba(255,255,255,.22);
+  --text: #fff4fb; --muted: #d6b9ee;
+  --accent: #ff4fa0; --accent-2: #ff9a4d; --accent-rgb: 255,79,160; --on-accent: #2a0a3a;
+  --good: #46ffc0; --warn: #ffd84d; --bad: #ff6a85;
+  --sans: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  --g1:#ff4fa0; --g2:#ff9a4d; --g3:#52e0ff; --g4:#ff7a4d; --g5:#ffd84d; --g6:#b46bff; --g7:#46ffc0;
+}
+:root[data-skin="neon"] body {
+  background:
+    linear-gradient(180deg, rgba(36,14,80,.35), rgba(26,8,56,.15) 55%, rgba(26,8,56,.35)),
+    #1a0b38 url(/static/skins/neon-scene.jpg) center bottom / cover no-repeat fixed;
+}
+:root[data-skin="neon"] #app-backdrop { display: none; }
+:root[data-skin="neon"] #shell { padding: 16px; gap: 16px; box-sizing: border-box; }
+:root[data-skin="neon"] #sidebar {
+  width: 230px; border-radius: 26px; border: 1px solid rgba(255,255,255,.28); padding: 20px 0 16px;
+  background: linear-gradient(180deg, rgba(50,16,100,.66), rgba(26,8,56,.6));
+  backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 10px 40px rgba(20,0,40,.5), inset 0 1px 0 rgba(255,255,255,.3);
+}
+:root[data-skin="neon"] .brand { border-bottom-color: rgba(255,255,255,.18); }
+:root[data-skin="neon"] .brand-mark { box-shadow: 0 0 18px rgba(255,79,160,.7); border-radius: 9px; }
+:root[data-skin="neon"] .brand-text {
+  font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: .02em;
+  background: linear-gradient(90deg, #ff4fa0, #ff9a4d 60%, #ffd84d); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(255,79,160,.5));
+}
+:root[data-skin="neon"] .brand-text span { font-size: 10px; font-style: normal; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; -webkit-text-fill-color: #f0d2ff; }
+:root[data-skin="neon"] nav#tabs { padding: 6px 14px; gap: 6px; }
+:root[data-skin="neon"] .tab-btn { border: none; border-left: none; border-radius: 999px; padding: 11px 16px; font-weight: 800; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #f0d2ff; }
+:root[data-skin="neon"] .tab-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+:root[data-skin="neon"] .tab-btn.active { color: #fff; background: linear-gradient(90deg, #7a3cf0, #ff4fa0 55%, #ff9a4d); box-shadow: 0 0 20px rgba(255,79,160,.65), inset 0 1px 0 rgba(255,255,255,.4); }
+:root[data-skin="neon"] .tab-btn.active .dot { background: #fff; box-shadow: 0 0 10px #fff; }
+:root[data-skin="neon"] #sidebar-footer { border-top-color: rgba(255,255,255,.18); }
+:root[data-skin="neon"] .pill { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #f0d2ff; }
+:root[data-skin="neon"] main { padding: 6px 8px 8px 0; }
+:root[data-skin="neon"] main::-webkit-scrollbar { width: 10px; }
+:root[data-skin="neon"] main::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #ff4fa0, #ff9a4d); border-radius: 8px; }
+:root[data-skin="neon"] .card, :root[data-skin="neon"] .stat-card {
+  background: linear-gradient(160deg, rgba(46,16,90,.62), rgba(24,8,52,.58));
+  backdrop-filter: blur(7px) saturate(1.4); -webkit-backdrop-filter: blur(7px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.24); border-radius: 22px;
+  box-shadow: 0 8px 32px rgba(15,0,40,.45), inset 0 1px 0 rgba(255,255,255,.28);
+}
+:root[data-skin="neon"] .stat-card { border-left: 1px solid rgba(255,255,255,.24); }
+:root[data-skin="neon"] .card h3 {
+  font-size: 15px; font-weight: 900; font-style: italic; letter-spacing: .1em;
+  background: linear-gradient(90deg, #ff6ab0, #ff9a4d 70%, #ffd84d); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+:root[data-skin="neon"] .gauge-card {
+  border-radius: 24px; border: 1px solid rgba(255,255,255,.26);
+  background: linear-gradient(160deg, rgba(52,18,100,.62), rgba(24,8,52,.56));
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 26px rgba(15,0,40,.45), inset 0 1px 0 rgba(255,255,255,.28);
+}
+:root[data-skin="neon"] .gauge-card:hover { border-color: #ff9a4d; }
+:root[data-skin="neon"] .spark-block canvas { background: rgba(10,4,30,.45); border-color: rgba(255,255,255,.2); }
+:root[data-skin="neon"] button:not(.tab-btn):not(.skin-choice):not(.secondary) {
+  border-radius: 999px; padding: 9px 20px; font-weight: 800; letter-spacing: .04em;
+  background: linear-gradient(90deg, #ff4fa0, #ff9a4d); box-shadow: 0 4px 16px rgba(255,79,160,.45), inset 0 1px 0 rgba(255,255,255,.45);
+}
+:root[data-skin="neon"] button.secondary { border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); }
+:root[data-skin="neon"] button.secondary:hover { border-color: #ff9a4d; }
+:root[data-skin="neon"] select, :root[data-skin="neon"] input[type="number"], :root[data-skin="neon"] input[type="text"] { background: rgba(10,4,30,.45); border-color: rgba(255,255,255,.28); border-radius: 12px; }
+:root[data-skin="neon"] .skin-choice { border-radius: 16px; }
+
+@media (max-height: 740px) {
+  :root[data-skin="steampunk"] #sidebar-footer { margin-bottom: 8px; }
+  :root[data-skin="steampunk"] nav#tabs { margin-top: 142px; }
+  .sp-edison { display: none; }
+}
