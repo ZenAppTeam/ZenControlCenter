@@ -191,6 +191,24 @@ exec setsid nohup "$BIN" >/dev/null 2>&1
 '''
 
 
+def _clean_env():
+    """Environment for launching a fresh copy of this one-file app.
+
+    A PyInstaller one-file app marks its environment (_PYI_*, _MEIPASS2,
+    LD_LIBRARY_PATH -> its temp folder). A copy started with those still set
+    thinks it is a child of the running app and tries to reuse its temp
+    folder, which is deleted the moment the old app exits — so it never
+    opens. Start from a clean, top-level environment instead."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("_PYI_") and k != "_MEIPASS2"}
+    orig = env.pop("LD_LIBRARY_PATH_ORIG", None)
+    if orig is not None:
+        env["LD_LIBRARY_PATH"] = orig
+    elif getattr(__import__("sys"), "frozen", False):
+        env.pop("LD_LIBRARY_PATH", None)
+    env["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+    return env
+
+
 def install():
     st = status()
     if st["phase"] != "ready" or not st.get("path") or not os.path.exists(st["path"]):
@@ -198,7 +216,8 @@ def install():
     _ensure_helper_installed()      # the new helper verb must exist; one prompt only if it's out of date
     try: os.remove(RESULT_PATH)
     except OSError: pass
-    env = dict(os.environ, LOG=LOG_PATH, RESULT=RESULT_PATH)
+    env = _clean_env()
+    env.update(LOG=LOG_PATH, RESULT=RESULT_PATH)
     _set(phase="installing")
     # Detached: the installer stops this very app, so the relaunch has to live outside it.
     subprocess.Popen(
