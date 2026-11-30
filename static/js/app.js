@@ -1484,7 +1484,7 @@ function updRender(info, st) {
     progText.textContent = 'Checking the download…';
   } else if (phase === 'installing') {
     document.getElementById('upd-bar').style.width = '100%';
-    progText.textContent = 'Installing — the app will restart in a moment…';
+    progText.textContent = 'Installing — the app will close and reopen by itself in a moment…';
   } else if (phase === 'ready') {
     document.getElementById('upd-bar').style.width = '100%';
     progText.textContent = 'Downloaded and verified.';
@@ -1569,6 +1569,14 @@ document.getElementById('upd-main').addEventListener('click', async () => {
 });
 document.getElementById('upd-auto').addEventListener('change', (e) => {
   API.post('/api/settings/update-check', { enabled: e.target.checked });
+});
+
+// If the last update failed, tell the person once when the app reopens.
+API.get('/api/update/status').then(({ ok, data }) => {
+  if (ok && data.result && data.result.rc !== 0) {
+    toast('The last update was not installed: ' + (data.result.log || '').trim().split('\n').pop(), 'error');
+    API.post('/api/update/result', {});
+  }
 });
 
 // Quiet check at startup (if enabled); only shows a badge and one toast.

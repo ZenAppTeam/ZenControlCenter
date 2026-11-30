@@ -37,7 +37,8 @@ mkdir -p "$INSTALL_DIR"
 # Stop any running copy, then replace the binary by writing a new file and
 # renaming it over the old one. A plain overwrite fails with "Text file busy"
 # while the app is running; a rename always works.
-pkill -x zen-control-center 2>/dev/null || true
+pkill -f '^/usr/local/share/zen-tools/zen-control-center/zen-control-center' 2>/dev/null || true
+pkill -x zen-control-cen 2>/dev/null || true
 sleep 1
 install -m 0755 "$BIN_SRC" "$BIN_DEST.new"
 mv -f "$BIN_DEST.new" "$BIN_DEST"
