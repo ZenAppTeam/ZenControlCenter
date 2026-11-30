@@ -176,18 +176,23 @@ def download():
 
 _RELAUNCH = r'''
 BIN="$5"
-echo "waiting for the running app to exit" >"$LOG"
-i=0
-while pgrep -f "^$BIN" >/dev/null 2>&1 && [ "$i" -lt 30 ]; do sleep 0.5; i=$((i+1)); done
-pkill -9 -f "^$BIN" >/dev/null 2>&1
-sleep 1
+echo "asking for permission" >"$LOG"
+# The password prompt appears now, while the app is still open. The installer
+# stops the app itself once permission is given.
 pkexec "$1" app-update-install "$2" "$3" "$4" >>"$LOG" 2>&1
 rc=$?
 printf '{"rc": %s, "version": "%s", "time": %s}\n' "$rc" "$4" "$(date +%s)" >"$RESULT"
-[ "$rc" -eq 0 ] && rm -f "$2"
-sleep 1
-# Always reopen the app: the new version on success, the unchanged old one on failure.
-exec setsid nohup "$BIN" >/dev/null 2>&1
+if [ "$rc" -eq 0 ]; then
+  rm -f "$2"
+  i=0
+  while pgrep -f "^$BIN" >/dev/null 2>&1 && [ "$i" -lt 30 ]; do sleep 0.5; i=$((i+1)); done
+  pkill -9 -f "^$BIN" >/dev/null 2>&1
+  sleep 1
+  exec setsid nohup "$BIN" >/dev/null 2>&1
+fi
+# Failed or cancelled: the old app is still running untouched. Only reopen it
+# if something stopped it.
+pgrep -f "^$BIN" >/dev/null 2>&1 || exec setsid nohup "$BIN" >/dev/null 2>&1
 '''
 
 
@@ -223,9 +228,6 @@ def install():
     subprocess.Popen(
         ["setsid", "sh", "-c", _RELAUNCH, "zen-update", HELPER_INSTALL_PATH, st["path"], st["sha"], st["version"], INSTALLED_BIN],
         env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-    # Close this app cleanly so its temporary files are cleaned up and nothing
-    # stale is left running; the detached script above reopens it afterwards.
-    threading.Timer(2.0, os._exit, args=(0,)).start()
     return status()
 
 

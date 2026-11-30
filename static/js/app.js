@@ -1484,7 +1484,7 @@ function updRender(info, st) {
     progText.textContent = 'Checking the download…';
   } else if (phase === 'installing') {
     document.getElementById('upd-bar').style.width = '100%';
-    progText.textContent = 'Installing — the app will close and reopen by itself in a moment…';
+    progText.textContent = 'Installing — enter your password if asked. The app will then close and reopen by itself.';
   } else if (phase === 'ready') {
     document.getElementById('upd-bar').style.width = '100%';
     progText.textContent = 'Downloaded and verified.';

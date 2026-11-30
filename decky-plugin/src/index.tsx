@@ -9,7 +9,7 @@ import {
 import { useEffect, useState } from "react";
 import logo from "./zen-control-center.svg";
 
-const COLOR = {
+const COLOR: Record<string, string> = {
   cyan: "#22d3ee",
   blue: "#3b82f6",
   orange: "#fb923c",
@@ -21,6 +21,43 @@ const COLOR = {
   good: "#4ade80",
   track: "#2a2e3a",
 };
+
+// Skin palettes mirror the desktop app's skins (gauge colours g1..g7, accent,
+// status colours). COLOR is updated in place when the skin is loaded.
+const DEFAULT_COLOR: Record<string, string> = { ...COLOR, purple2: COLOR.purple };
+const SKIN_PALETTES: Record<string, Record<string, string>> = {
+  default: {},
+  steampunk: { cyan: "#f0b24a", blue: "#3ec8d8", purple: "#7fe8c8", orange: "#ff7a50", amber: "#f6d070", purple2: "#c8955a", teal: "#58e0e8", muted: "#86a9aa", bad: "#ff6a50", good: "#6fe0a6", track: "#1d2d30" },
+  teamred: { cyan: "#e60023", blue: "#ffb800", purple: "#3ecf5a", orange: "#ff4d5e", amber: "#ffb800", purple2: "#9b4dff", teal: "#37b4ff", muted: "#9a9a9a", bad: "#ff4d4d", good: "#3ecf5a", track: "#2a2a2a" },
+  neon: { cyan: "#ff4fa0", blue: "#ff9a4d", purple: "#52e0ff", orange: "#ff7a4d", amber: "#ffd84d", purple2: "#b46bff", teal: "#46ffc0", muted: "#d6b9ee", bad: "#ff6a85", good: "#46ffc0", track: "#3a2358" },
+};
+const ACCENT = () => COLOR.cyan;
+
+function applySkin(name: string) {
+  Object.assign(COLOR, DEFAULT_COLOR, SKIN_PALETTES[name] ?? {});
+}
+
+function useSkin(serverAPI: ServerAPI): string {
+  const [skin, setSkin] = useState<string>("default");
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const r = await callPlugin(serverAPI, "get_skin");
+        const name = r && r.ok ? String(r.data) : "default";
+        applySkin(name);
+        if (alive) setSkin(name);
+      } catch (e) {}
+    })();
+    return () => { alive = false; };
+  }, []);
+  return skin;
+}
+
+function Title({ serverAPI }: { serverAPI: ServerAPI }) {
+  useSkin(serverAPI);
+  return <div style={{ color: ACCENT() }}>zen Quick Access</div>;
+}
 
 async function callPlugin(serverAPI: ServerAPI, method: string, args: Record<string, any> = {}): Promise<any> {
   const response = await serverAPI.callPluginMethod<Record<string, any>, any>(method, args);
@@ -107,6 +144,7 @@ function gpuLabel(label: string, tier: string, status: any) {
 }
 
 function Content({ serverAPI }: { serverAPI: ServerAPI }) {
+  useSkin(serverAPI);
   const [monitor, setMonitor] = useState<any>(null);
   const [status, setStatus] = useState<any>(null);
   const [loaded, setLoaded] = useState(false);
@@ -213,7 +251,7 @@ function Content({ serverAPI }: { serverAPI: ServerAPI }) {
               <Gauge value={m.temps?.gpu_edge ?? null} max={100} label="GPU" unit="°C" color={COLOR.orange} />
               <Gauge value={m.gpu_clock_estimated_mhz ?? null} max={2400} label="GPU CLK" unit="MHz" color={COLOR.amber} />
               <Gauge value={m.cpu_load_pct ?? null} max={100} label="CPU Load" unit="%" color={COLOR.purple} />
-              <Gauge value={m.gpu_load_pct ?? null} max={100} label="GPU Load" unit="%" color={COLOR.purple} />
+              <Gauge value={m.gpu_load_pct ?? null} max={100} label="GPU Load" unit="%" color={COLOR.purple2} />
               <Gauge value={m.fan_rpm ?? null} max={3000} label="Fan" unit="RPM" color={COLOR.teal} />
             </div>
           )}
@@ -375,7 +413,7 @@ export default definePlugin((serverAPI: ServerAPI) => {
     } catch (e) {}
   })();
   return {
-    title: <div style={{ color: COLOR.cyan }}>zen Quick Access</div>,
+    title: <Title serverAPI={serverAPI} />,
     content: <Content serverAPI={serverAPI} />,
     icon: <img src={logo} style={{ width: "24px", height: "24px" }} />,
     onDismount() {},

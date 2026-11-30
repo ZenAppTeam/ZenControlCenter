@@ -15,6 +15,8 @@ Every action calls the SAME already-tested backend/*.py modules the
 desktop app uses — no logic duplicated here.
 """
 import asyncio
+import glob
+import json
 import os
 import sys
 
@@ -64,7 +66,26 @@ def _err(exc):
     return {"ok": False, "error": str(exc)}
 
 
+def _read_skin():
+    """Skin chosen in the desktop app (settings.json, per user). Decky runs
+    as root, so look in the real user's home rather than root's."""
+    paths = [os.path.expanduser("~/.config/zen-control-center/settings.json")]
+    paths += sorted(glob.glob("/home/*/.config/zen-control-center/settings.json"))
+    for path in paths:
+        try:
+            with open(path) as fh:
+                skin = json.load(fh).get("skin")
+            if skin in ("default", "steampunk", "teamred", "neon"):
+                return skin
+        except (OSError, ValueError):
+            continue
+    return "default"
+
+
 class Plugin:
+    async def get_skin(self) -> dict:
+        return _ok(_read_skin())
+
     # ---------------------------------------------------------------- status
     async def get_monitor(self) -> dict:
         """Lightweight, fast-polled — JUST monitor.snapshot(), same as the
