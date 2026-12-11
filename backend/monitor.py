@@ -4,7 +4,7 @@ Monitor tab — entirely read-only, no privilege required.
 Sources (all documented in BC250_Master_Build_Document.md):
   - `sensors` output for temps
   - /sys/class/drm/card{0,1}/device/pp_dpm_sclk for GPU clock (card index varies by board)
-  - `nproc` for CPU thread count (12 = 6c stock, 16 = 8c unlocked)
+  - `nproc` for CPU thread count (12 = 6c stock, 14 = 7c, 16 = 8c unlocked)
   - `systemctl status cyan-skillfish-governor-smu` for governor state
   - `rpm-ostree status` for confirming stock bazzite-deck:stable vs a drifted `testing` channel
 """
@@ -448,6 +448,17 @@ def temps():
     return result
 
 
+def cpu_cores_label(threads):
+    """"7 cores / 14 threads" for any unlock level (the BC-250 CPU has 2 threads
+    per core, so cores = threads / 2). Odd or missing counts fall back to the
+    raw thread count rather than guessing."""
+    if not threads:
+        return "unknown"
+    if threads % 2 == 0:
+        return f"{threads // 2} cores / {threads} threads"
+    return f"{threads} threads"
+
+
 def cpu_thread_count():
     out = _run(["nproc"])
     try:
@@ -696,14 +707,14 @@ def snapshot():
         "cpu_freq_mhz_max": cpu_freq_max,
         "cu_count": compute_unit_count(),
         "cpu_threads": cores,
-        "cpu_cores_label": {12: "6 cores / 12 threads", 16: "8 cores / 16 threads"}.get(cores, f"{cores} threads" if cores else "unknown"),
+        "cpu_cores_label": cpu_cores_label(cores),
         # Owner's manual / build doc: the 8-core unlock (either method) carries a
         # known GPU clock *reporting* defect — pp_dpm_sclk under-reports (their
         # example: "15 MHz instead of 1500 MHz"). Actual GPU performance is
         # unaffected; only the displayed number is wrong. There's a real,
         # governor-level fix for this (fix-freq in gpu_tuner.py) — only show
         # the caveat if that fix hasn't been applied yet.
-        "gpu_clock_reporting_unreliable": cores == 16 and clock_source != "measured",
+        "gpu_clock_reporting_unreliable": bool(cores and cores > 12) and clock_source != "measured",  # any unlock beyond 6 cores, not just the full 8
         "gpu_clock_fix_applied": fix_applied,
         "gpu_load_reporting_unreliable": _gpu_load is None,
         "gpu_load_source": _gpu_load_source["name"],

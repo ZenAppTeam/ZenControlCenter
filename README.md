@@ -205,9 +205,9 @@ The panel sits in Steam's Quick Access menu in Game Mode. It shows the live gaug
 
 1. **Install Decky Loader** (once). The app's Settings tab has a **Copy** button for the command, and the recommended way is to run it in a terminal yourself:
    ```bash
-   curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh | sh
+   cd ~ && curl -L -o install_release.sh https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh && chmod +x install_release.sh && ./install_release.sh
    ```
-   The automated install in the app is there as a backup, but Decky's installer wants an interactive password prompt that the app can't reliably provide.
+   The command saves the installer under its real name and runs it from disk. Don't pipe it into `sh`: the installer picks stable or pre-release from its own file name, and piping makes it install the pre-release build. The automated install in the app is there as a backup, but Decky's installer wants an interactive password prompt that the app can't reliably provide.
 2. In **Settings → Game Mode (Decky)**, click **Install / Repair Quick Access**.
 3. Switch to Game Mode, press the **…** button and open **zen Quick Access**.
 

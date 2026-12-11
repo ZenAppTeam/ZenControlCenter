@@ -341,7 +341,7 @@
 
           <p class="hint" style="margin-top:14px;"><strong>Recommended: install Decky Loader yourself in Konsole</strong> — its own installer needs an interactive password prompt this app can't reliably provide, confirmed on real hardware (the automated attempt below timed out waiting for it). This is the same command Decky's own docs give for terminal installs:</p>
           <div class="code-block-row">
-            <pre class="code-block" id="decky-install-cmd">curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh | sh</pre>
+            <pre class="code-block" id="decky-install-cmd">cd ~ &amp;&amp; curl -L -o install_release.sh https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh &amp;&amp; chmod +x install_release.sh &amp;&amp; ./install_release.sh</pre>
             <button id="decky-copy-cmd" class="secondary" style="flex-shrink:0;">Copy</button>
           </div>
 

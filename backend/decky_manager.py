@@ -92,10 +92,17 @@ def install_decky_loader():
     this raises.
     """
     try:
-        result = subprocess.run(
-            ["sh", "-c", f"curl -L {DECKY_INSTALLER_URL} | sh"],
-            capture_output=True, text=True, timeout=180,
-        )
+        # Run the installer from a file named install_release.sh: it picks
+        # stable vs pre-release from its own name, and piping it into sh makes
+        # it always choose the pre-release build.
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                ["sh", "-c",
+                 f"cd '{tmp}' && curl -fL -o install_release.sh {DECKY_INSTALLER_URL} "
+                 "&& chmod +x install_release.sh && ./install_release.sh"],
+                capture_output=True, text=True, timeout=180,
+            )
     except subprocess.TimeoutExpired:
         raise HelperError(
             "Decky Loader install timed out after 180s. This may mean it's waiting "
